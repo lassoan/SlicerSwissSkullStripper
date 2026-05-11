@@ -67,9 +67,8 @@ int DoIt( int argc, char* argv[], T )
   if (atlasMRIVolume.empty() && atlasMaskVolume.empty())
     {
     std::vector<std::string> paths;
-    std::string processExePath;
-    std::string errorMsg;
-    if (itksys::SystemTools::FindProgramPath(argv[0], processExePath, errorMsg))
+    const std::string processExePath = itksys::SystemTools::FindProgram(argv[0]);
+    if (!processExePath.empty())
       {
       paths.push_back(itksys::SystemTools::GetFilenamePath(processExePath)+"/SwissSkullStripperDefaultAtlas");
       paths.push_back(itksys::SystemTools::GetParentDirectory(itksys::SystemTools::GetFilenamePath(processExePath))+"/SwissSkullStripperDefaultAtlas");
